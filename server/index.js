@@ -98,6 +98,26 @@ const previousRate = database.prepare(`
   ORDER BY market_date DESC, provider_timestamp DESC
   LIMIT 1
 `);
+const recentRates = database.prepare(`
+  SELECT rate.market_date, rate.base_22k, rate.base_24k
+  FROM gold_rates AS rate
+  WHERE rate.source = 'Nebula Metals'
+    AND rate.requested_city = 'Nagercoil'
+    AND rate.rate_level = 'retail'
+    AND rate.market_date >= date('now', '-6 days')
+    AND rate.market_date <= date('now')
+    AND rate.market_date != ''
+    AND rate.provider_timestamp = (
+      SELECT MAX(history.provider_timestamp)
+      FROM gold_rates AS history
+      WHERE history.source = rate.source
+        AND history.requested_city = rate.requested_city
+        AND history.rate_level = rate.rate_level
+        AND history.market_date = rate.market_date
+    )
+  ORDER BY rate.market_date DESC
+  LIMIT 7
+`);
 const saveRate = database.prepare(`
   INSERT INTO gold_rates (
     provider_timestamp, fetched_at, currency, rate_22k, rate_24k, source,
@@ -280,6 +300,14 @@ function serializeRates(row) {
   };
 }
 
+function serializeRateHistory() {
+  return recentRates.all().map((row) => ({
+    date: row.market_date,
+    rate22: row.base_22k,
+    rate24: row.base_24k,
+  }));
+}
+
 app.get("/api/gold-rate", async (request, response) => {
   await startRefreshIfDue();
   const rate = serializeRates(latestRate.get());
@@ -291,6 +319,7 @@ app.get("/api/gold-rate", async (request, response) => {
   }
   return response.json({
     rates: rate,
+    history: serializeRateHistory(),
     ...(lastRefreshError ? { error: lastRefreshError } : {}),
   });
 });

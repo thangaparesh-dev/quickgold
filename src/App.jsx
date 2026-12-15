@@ -264,6 +264,51 @@ function Footer() {
   );
 }
 
+function CustomCursor() {
+  const auraRef = useRef(null);
+  const ringRef = useRef(null);
+  const dotRef = useRef(null);
+
+  useEffect(() => {
+    const pointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+    if (!pointerQuery.matches) return undefined;
+
+    const cursorElements = [auraRef.current, ringRef.current, dotRef.current];
+    const updatePosition = (event) => {
+      cursorElements.forEach((element) => {
+        if (element) {
+          element.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
+        }
+      });
+    };
+    const updateHoverState = (event) => {
+      const pointerTarget = event.type === 'pointerout' ? event.relatedTarget : event.target;
+      const target = pointerTarget instanceof Element ? pointerTarget.closest('a, button, input, textarea, select, [role="button"]') : null;
+      ringRef.current?.classList.toggle('is-hovering', Boolean(target));
+      auraRef.current?.classList.toggle('is-hovering', Boolean(target));
+    };
+
+    document.body.classList.add('has-custom-cursor');
+    window.addEventListener('pointermove', updatePosition);
+    document.addEventListener('pointerover', updateHoverState);
+    document.addEventListener('pointerout', updateHoverState);
+    return () => {
+      document.body.classList.remove('has-custom-cursor');
+      window.removeEventListener('pointermove', updatePosition);
+      document.removeEventListener('pointerover', updateHoverState);
+      document.removeEventListener('pointerout', updateHoverState);
+    };
+  }, []);
+
+  return (
+    <div className="custom-cursor" aria-hidden="true">
+      <span className="cursor-aura" ref={auraRef} />
+      <span className="cursor-ring" ref={ringRef} />
+      <span className="cursor-dot" ref={dotRef} />
+    </div>
+  );
+}
+
 export default function App() {
   const reduceMotion = useReducedMotion();
   useEffect(() => {
@@ -272,6 +317,7 @@ export default function App() {
   }, [reduceMotion]);
   return (
     <div className="app-shell">
+      <CustomCursor />
       <Header />
       <main>
         <Hero />

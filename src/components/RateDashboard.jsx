@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Activity, ArrowDownRight, ArrowUpRight, Clock3, RefreshCw, ShieldCheck } from 'lucide-react';
+import GoldValueCalculator from './GoldValueCalculator.jsx';
 
 const currency = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
 
@@ -45,6 +46,7 @@ function PriceCard({ purity, rate, previous, change, adjustment, rateType, retai
 export default function RateDashboard() {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
+  const [historyError, setHistoryError] = useState('');
   const [loading, setLoading] = useState(true);
 
   const refresh = useCallback(async () => {
@@ -55,6 +57,7 @@ export default function RateDashboard() {
       if (!response.ok && !result.rates) throw new Error(result.error || 'Gold rates are temporarily unavailable.');
       setData(result);
       setError(result.error || '');
+      setHistoryError(result.historyError || '');
     } catch (requestError) {
       setError(requestError.message || 'Could not load gold rates.');
     } finally {
@@ -75,8 +78,8 @@ export default function RateDashboard() {
     <section className="rate-section section-pad" id="rates">
       <div className="section-shell">
         <div className="section-heading centered" data-aos="fade-up">
-          <span className="eyebrow"><span /> THE DAY'S VALUE <span /></span>
-          <h2>Today’s Gold <em>Rate</em></h2>
+          <span className="eyebrow"><span /> GOLD VALUE CALCULATOR <span /></span>
+          <h2>What Is Your Gold <em>Worth?</em></h2>
           <p>Clear numbers. No guesswork. Check our latest verified market reference.</p>
         </div>
         <div className="rate-intro" data-aos="fade-up" data-aos-delay="100">
@@ -102,6 +105,7 @@ export default function RateDashboard() {
           </p>
           {rates?.rateType === 'business_adjusted' && <span className="adjusted-label">QUICK GOLD ADJUSTED</span>}
         </div>
+        <GoldValueCalculator rates={rates} history={data?.history} historyError={historyError} />
       </div>
     </section>
   );
