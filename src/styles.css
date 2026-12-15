@@ -1733,7 +1733,7 @@ h2 em,
 }
 .nav-links a,
 .nav-call {
-  font-size: 12px;
+  font-size: 14px;
 }
 .brand-wordmark small {
   font-size: 8px;
@@ -1842,13 +1842,13 @@ h2 em,
 .footer-contact > p,
 .footer-nav a,
 .footer-contact > a {
-  font-size: 11px;
+  font-size: 13px;
 }
 .footer-label {
-  font-size: 10px;
+  font-size: 11px;
 }
 .footer-bottom {
-  font-size: 8px;
+  font-size: 9px;
 }
 
 /* Mouse-only custom cursor with a soft gold trail and interactive feedback */
@@ -1862,18 +1862,19 @@ h2 em,
     z-index: 100;
     inset: 0;
     pointer-events: none;
-    overflow: hidden;
+    overflow: visible;
   }
   .cursor-aura,
   .cursor-ring,
   .cursor-dot {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     display: block;
     border-radius: 50%;
     pointer-events: none;
-    will-change: transform;
+    transform: translate(-50%, -50%);
+    will-change: left, top, transform;
   }
   .cursor-aura {
     width: 84px;
@@ -2200,5 +2201,165 @@ h2 em,
 @media (max-width: 390px) {
   .calculator-fields {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Responsive layouts: xs < 480, sm 480-767, md 768-1023, lg 1024-1279,
+   xl 1280-1535 and xxl 1536+. */
+@media (max-width: 1023px) {
+  .nav-links {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 8px 22px 19px;
+    background: rgba(5, 14, 29, 0.97);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    backdrop-filter: blur(18px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.24s, transform 0.24s, visibility 0.24s;
+  }
+  .nav-links.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .nav-links a {
+    padding: 13px 3px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+    font-size: 14px;
+  }
+  .nav-links a::after {
+    display: none;
+  }
+  .nav-links .nav-call-mobile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--pale-gold);
+    border: 0;
+  }
+  .menu-toggle {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(212, 175, 55, 0.36);
+    background: rgba(7, 19, 37, 0.55);
+    color: var(--pale-gold);
+  }
+  .trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .section-shell {
+    width: calc(100% - 64px);
+  }
+  .story-grid {
+    gap: clamp(32px, 5vw, 52px);
+  }
+  .contact-grid {
+    gap: 5%;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  .section-shell {
+    width: calc(100% - 40px);
+  }
+  .footer-main {
+    gap: 33px 28px;
+  }
+}
+
+@media (max-width: 479px) {
+  .section-shell {
+    width: calc(100% - 36px);
+  }
+  .hero-content {
+    width: calc(100% - 36px);
+  }
+  .hero h1 {
+    font-size: clamp(44px, 13vw, 55px);
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero-actions .button {
+    min-width: 210px;
+  }
+  .services-grid,
+  .trust-grid {
+    grid-template-columns: 1fr;
+  }
+  .service-card,
+  .service-card:nth-child(n) {
+    min-height: 0;
+  }
+  .service-card p {
+    min-height: 0;
+  }
+  .trust-item {
+    min-height: 0;
+    flex-direction: row;
+  }
+  .rate-card-top {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .rate-spot {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 18px;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+  .footer-bottom {
+    font-size: 8px;
+    line-height: 1.6;
+  }
+  .form-fields,
+  .calculator-fields {
+    grid-template-columns: 1fr;
+  }
+  .form-fields .full-field {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .section-shell {
+    width: min(1100px, calc(100% - 80px));
+  }
+}
+
+@media (min-width: 1280px) and (max-width: 1535px) {
+  .section-shell {
+    width: min(1220px, calc(100% - 112px));
+  }
+}
+
+@media (min-width: 1536px) {
+  .section-shell,
+  .hero-content {
+    width: min(1360px, calc(100% - 128px));
+  }
+  .hero {
+    height: 900px;
   }
 }

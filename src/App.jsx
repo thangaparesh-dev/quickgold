@@ -277,7 +277,8 @@ function CustomCursor() {
     const updatePosition = (event) => {
       cursorElements.forEach((element) => {
         if (element) {
-          element.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
+          element.style.left = `${event.clientX}px`;
+          element.style.top = `${event.clientY}px`;
         }
       });
     };
