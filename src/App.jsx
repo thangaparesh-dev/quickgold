@@ -236,10 +236,10 @@ function ContactSection() {
         <div className="contact-grid">
           <div className="contact-details" data-aos="fade-right">
             <p className="contact-lead">Have a question, or ready to stop by? We’d love to hear from you.</p>
-            <a className="contact-line" href="https://maps.google.com/?q=30%2F5%2C+Distillery+Road%2C+Nagercoil%2C+Tamil+Nadu+629001" target="_blank" rel="noreferrer"><span><MapPin size={19} /></span><span><small>VISIT OUR STORE</small>30/5, Distillery Road<br />Nagercoil, Tamil Nadu – 629001</span><ArrowRight size={15} /></a>
+            <a className="contact-line" href="https://maps.app.goo.gl/ubQWVCU7ius6AqfR7" target="_blank" rel="noreferrer"><span><MapPin size={19} /></span><span><small>VISIT OUR STORE</small>30/5, Distillery Road<br />Nagercoil, Tamil Nadu – 629001</span><ArrowRight size={15} /></a>
             {phoneNumbers.map((phone) => <a className="contact-line" key={phone} href={`tel:${phone}`}><span><Phone size={18} /></span><span><small>GIVE US A CALL</small>+91 {phone}</span><ArrowRight size={15} /></a>)}
             <a className="whatsapp-link" href={`https://wa.me/91${phoneNumbers[0]}?text=${encodeURIComponent('Hello Quick Gold, I have an enquiry.')}`} target="_blank" rel="noreferrer"><span className="whatsapp-icon">↗</span> Chat with us on WhatsApp <ArrowRight size={15} /></a>
-            <div className="map-frame"><iframe title="Quick Gold location in Nagercoil" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=30%2F5%20Distillery%20Road%2C%20Nagercoil%2C%20Tamil%20Nadu%20629001&t=&z=15&ie=UTF8&iwloc=&output=embed" /></div>
+            <div className="map-frame"><iframe title="Quick Gold location in Nagercoil" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d493.6448393354174!2d77.4265903190239!3d8.18676192643626!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1squick%20gold!5e0!3m2!1sen!2sin!4v1797330082578!5m2!1sen!2sin" /></div>
           </div>
           <div data-aos="fade-left"><ContactForm /></div>
         </div>
